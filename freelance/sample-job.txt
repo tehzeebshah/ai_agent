@@ -1,0 +1,8 @@
+Title: WordPress website for my bakery (5 pages)
+
+Budget: $200 - Fixed Price
+Posted: a few minutes ago
+Proposals: 3
+
+Description:
+I run a small bakery and need a clean WordPress website. Pages: Home, About, Menu, Gallery, Contact. I already have photos and the logo. I want customers to be able to see the menu and send an order inquiry via a form. Mobile-friendly is very important since most of my customers use phones. Needs to load fast. Please share 1-2 similar bakery or food sites you have built.

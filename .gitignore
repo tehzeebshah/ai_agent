@@ -1,0 +1,43 @@
+# dependencies
+node_modules/
+
+# secrets / environment
+.env
+.env.local
+.env.*.local
+
+# WhatsApp session + private runtime data
+data/auth_state/
+data/history.json
+data/leads.json
+data/status.txt
+data/pairing_code.txt
+data/qr.png
+# personal config (real copies are gitignored; *.example.* templates are committed)
+data/persona.txt
+data/facts.json
+
+# freelance personal content (gitignored; *.example.* templates are committed)
+freelance/profile.md
+freelance/upwork-profile.md
+freelance/portfolio-entries.md
+freelance/job-searches.md
+freelance/out/
+
+# logs / pid / temp
+*.log
+bot.pid
+*.err.log
+
+# dev scratch
+scrape-portfolio.mjs
+portfolio-dump.txt
+projects-dump.txt
+resume-dump.txt
+services-dump.txt
+
+# os / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

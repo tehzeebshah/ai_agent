@@ -1,0 +1,8 @@
+services:
+  wa-bot:
+    build: .
+    container_name: wa-ai-agent
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - ./data:/app/data

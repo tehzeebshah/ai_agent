@@ -1,0 +1,26 @@
+{
+  "name": "wa-ai-agent",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Personal WhatsApp AI agent that replies on your behalf (Baileys + jugaar.ai / GLM).",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "proposal": "node freelance/proposals.js",
+    "jobs": "node freelance/jobs.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@hapi/boom": "^10.0.1",
+    "@whiskeysockets/baileys": "^7.0.0-rc13",
+    "dotenv": "^17.4.2",
+    "openai": "^6.48.0",
+    "pino": "^10.3.1",
+    "puppeteer-core": "^23.11.1",
+    "qrcode": "^1.5.4"
+  }
+}
