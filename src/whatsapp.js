@@ -128,24 +128,25 @@ export async function startSock(onMessage) {
       console.log('[whatsapp] connection closed. code:', code);
       writeStatus('CLOSED', 'code=' + code);
       pairingRequested = false;
-      if (code === DisconnectReason.loggedOut) {
-        console.log('[whatsapp] logged out. Delete data/auth_state to re-pair.');
-      } else if (code === 515) {
+      if (code === 515) {
         console.log('[whatsapp] restart required (post-pairing) - reconnecting quickly...');
         writeStatus('RESTART_REQUIRED');
         setTimeout(() => startSock(onMessage), 1500);
-      } else if (code === 401 || code === 410) {
-        if (sock.authState.creds.me && !sock.authState.creds.registered) {
+      } else if (code === DisconnectReason.loggedOut || code === 401 || code === 410) {
+        // A rejected/stale companion identity (very common with unofficial clients after
+        // many reconnects). Clear the cached identity so the next connect re-pairs
+        // (QR shown) instead of dying.
+        if (sock.authState.creds.me) {
           try {
             sock.authState.creds.me = undefined;
             sock.authState.creds.pairingCode = undefined;
             await saveCreds();
-            console.log('[whatsapp] cleared stale identity (401) before reconnect');
+            console.log('[whatsapp] session rejected (401) - cleared identity; will show QR to re-pair');
+            writeStatus('REPAIR_NEEDED', 'session rejected - re-scan QR');
           } catch (e) {
             console.warn('[whatsapp] creds cleanup failed:', e?.message || e);
           }
         }
-        console.log('[whatsapp] reconnecting in 4s...');
         setTimeout(() => startSock(onMessage), 4000);
       } else {
         console.log('[whatsapp] reconnecting in 4s...');
